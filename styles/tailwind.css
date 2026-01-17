@@ -1,0 +1,196 @@
+@import 'tailwindcss';
+@source "../app";
+@source "../components";
+@source "../lib";
+
+@theme {
+  --color-red-color: #ff3636;
+  --color-red-color-dark: #b71c1c;
+  --color-orange-color: #f29105;
+  --color-blue-color: #0076df;
+  --color-blue-color-dark: #00369f;
+  --color-cyan-color: #2698ba;
+
+  --color-green-color: #00ab37;
+  --color-green-color-lime: #b7d12a;
+  --color-green-color-dark: #009f06;
+  --color-green-color-light: #ddffdd;
+  --color-green-color-bright: #11d68b;
+
+  --color-purple-color: #b509ac;
+  --color-pink-color: #f92080;
+  --color-pink-color-light: #ffdddd;
+
+  --color-yellow-color: #efcc00;
+
+  --color-grey-color: #828282;
+  --color-grey-color-dark: #1c1c1d;
+  --color-grey-900: #212529;
+  /* Mapping strictly to 'grey' usually not needed if using 'gray', but keeping for legacy compatibility */
+
+  --color-code-bg-dark: #2c3237;
+
+  --font-sans: var(--font-roboto), sans-serif;
+}
+
+/* Custom variant for data-theme="dark" */
+@variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@layer base {
+  /* Global Reset & Typography */
+  body {
+    @apply bg-white text-gray-900 transition-colors duration-300;
+    font-family: var(--font-roboto), sans-serif;
+    @apply dark:bg-gray-900 dark:text-gray-100;
+  }
+
+  /* Academic Theme Typography */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-light;
+    /* Ported from globals.scss font-weight: 300 */
+    @apply text-gray-900 dark:text-gray-100;
+  }
+
+  /* Links */
+  a {
+    @apply text-blue-600 hover:text-blue-600 hover:underline hover:decoration-blue-600;
+    @apply dark:text-blue-400 dark:hover:text-blue-400 dark:hover:decoration-blue-400;
+    /* transition: color 0.15s ease-in-out; */
+  }
+
+  /* Code Blocks in Markdown */
+  code {
+    @apply text-pink-500 font-mono text-[0.9em];
+  }
+}
+
+/* 
+ * Legacy Theme Variables Shim 
+ * Ensures compatibility with components (ImageZoom) that rely on these specific variable names 
+ */
+:root {
+  --global-bg-color: #ffffff;
+  --global-text-color: #000000;
+  --global-theme-color: #b509ac;
+  /* Purple default */
+  --global-hover-color: #b509ac;
+  --global-divider-color: rgba(0, 0, 0, 0.1);
+}
+
+@variant dark {
+  :root {
+    --global-bg-color: #1c1c1d;
+    /* grey-color-dark */
+    --global-text-color: #e0e0e0;
+    --global-theme-color: #2698ba;
+    /* Cyan for dark mode */
+    --global-hover-color: #2698ba;
+    --global-divider-color: #424246;
+  }
+}
+
+@layer components {
+  /* Giscus Comments */
+  .giscus-comments {
+    @apply mt-12 pt-8 border-t border-gray-200 dark:border-gray-700;
+  }
+
+  /* Details/Summary (Collapsible Blocks) */
+  .details-block {
+    @apply my-4 border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden;
+  }
+
+  .details-block[open] > .details-summary {
+    @apply border-b border-gray-200 dark:border-gray-700;
+  }
+
+  .details-summary {
+    @apply px-4 py-3 bg-gray-50 dark:bg-gray-800 cursor-pointer font-medium flex items-center list-none hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors;
+  }
+
+  .details-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .details-content {
+    @apply p-4;
+  }
+
+  /* Image Zoom Helper */
+  .zoomable {
+    @apply cursor-zoom-in transition-transform duration-200 hover:scale-[1.02];
+  }
+}
+
+/* 
+ * Distill Magazine Styles 
+ * Preserving custom element styling for scientific posts 
+ */
+@layer base {
+  d-article {
+    @apply border-t-gray-200 dark:border-t-gray-700;
+  }
+
+  d-article p,
+  d-article h1,
+  d-article h2,
+  d-article h3,
+  d-article h4,
+  d-article h5,
+  d-article h6,
+  d-article li,
+  d-article table {
+    @apply text-gray-900 dark:text-gray-100;
+  }
+
+  d-article h1,
+  d-article h2,
+  d-article hr,
+  d-article table,
+  d-article table th,
+  d-article table td {
+    @apply border-b-gray-200 dark:border-b-gray-700;
+  }
+
+  d-article a,
+  d-article a.citation {
+    @apply text-blue-600 dark:text-blue-400 hover:text-blue-600 dark:hover:text-blue-400;
+  }
+
+  d-article blockquote {
+    @apply border-l-2 border-l-blue-600 dark:border-l-blue-400 pl-4 py-1;
+  }
+
+  d-article details {
+    @apply text-gray-900 dark:text-gray-100 bg-gray-50 dark:bg-gray-800 rounded-md p-3 mb-5 block overflow-auto max-w-full;
+  }
+
+  d-article details summary {
+    @apply text-blue-600 dark:text-blue-400 cursor-pointer;
+  }
+
+  d-byline {
+    @apply border-t-gray-200 dark:border-t-gray-700;
+  }
+
+  d-byline h3,
+  d-byline a {
+    @apply text-gray-900 dark:text-gray-100;
+  }
+
+  d-appendix {
+    @apply border-t-gray-200 dark:border-t-gray-700 text-gray-500 dark:text-gray-400;
+  }
+
+  d-appendix h3,
+  d-appendix li,
+  d-appendix span,
+  d-appendix a {
+    @apply text-gray-500 dark:text-gray-400;
+  }
+}

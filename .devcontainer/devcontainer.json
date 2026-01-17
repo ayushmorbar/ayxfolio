@@ -1,0 +1,46 @@
+// For format details, see https://aka.ms/devcontainer.json
+{
+  "name": "Ayxfolio Dev",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "features": {
+    "ghcr.io/devcontainers/features/common-utils:2": {
+      "installZsh": true,
+      "configureZshAsDefaultShell": true
+    }
+  },
+  // Install pnpm globally on container creation
+  "postCreateCommand": "npm install -g pnpm && cd next-app && pnpm install",
+  // Start dev server when attaching to container
+  "postAttachCommand": "cd next-app && pnpm dev",
+  // Forward port 3000 automatically
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Ayxfolio",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "esbenp.prettier-vscode",
+        "dbaeumer.vscode-eslint",
+        "bradlc.vscode-tailwindcss",
+        "ms-vscode.vscode-typescript-next",
+        "yoavbls.pretty-ts-errors",
+        "formulahendry.auto-rename-tag",
+        "streetsidesoftware.code-spell-checker"
+      ],
+      "settings": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": {
+          "source.fixAll.eslint": "explicit"
+        },
+        "typescript.preferences.importModuleSpecifier": "relative",
+        "typescript.updateImportsOnFileMove.enabled": "always"
+      }
+    }
+  },
+  "remoteUser": "node"
+}

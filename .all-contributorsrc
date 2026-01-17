@@ -1,0 +1,21 @@
+{
+  "projectName": "ayxfolio",
+  "projectOwner": "ayushmorbar",
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "files": ["README.md"],
+  "imageSize": 100,
+  "commit": false,
+  "contributorsPerLine": 7,
+  "badgeTemplate": "[core_contributors]: https://img.shields.io/badge/core_contributors-<%= contributors.length %>-orange.svg 'Number of core contributors'",
+  "skipCi": true,
+  "contributors": [
+    {
+      "login": "ayushmorbar",
+      "name": "Ayush Morbar",
+      "avatar_url": "https://avatars.githubusercontent.com/ayushmorbar",
+      "profile": "https://github.com/ayushmorbar",
+      "contributions": ["code", "doc", "design", "maintenance"]
+    }
+  ]
+}

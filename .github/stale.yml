@@ -1,0 +1,22 @@
+# Stale issue/PR management
+# Marks stale issues/PRs after 60 days and closes them after 14 more days
+
+daysUntilStale: 60
+daysUntilClose: 14
+
+exemptLabels:
+  - pinned
+  - security
+  - bug
+  - enhancement
+
+staleLabel: stale
+
+markComment: >
+  This issue has been automatically marked as stale because it has not had
+  recent activity. It will be closed if no further activity occurs. Thank you
+  for your contributions.
+
+closeComment: >
+  This issue was closed because it has been stale for 14 days with no activity.
+  Feel free to reopen if you believe this was closed in error.

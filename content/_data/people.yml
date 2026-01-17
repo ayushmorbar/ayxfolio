@@ -1,0 +1,25 @@
+- name: Prof. Albert Einstein
+  position: Principal Investigator
+  image: /img/prof_pic.webp
+  email: einstein@example.com
+  website: https://en.wikipedia.org/wiki/Albert_Einstein
+  description: Leading researcher in theoretical physics.
+  align: right
+  image_circular: false
+  more_info: |
+    <p>555 your office number</p>
+    <p>123 your address street</p>
+    <p>Your City, State 12345</p>
+  content: about_einstein.md
+
+- name: Marie Curie
+  position: Research Scientist
+  image: /img/marie_curie.jpg
+  email: marie@example.com
+  description: Nobel laureate in Physics and Chemistry.
+  align: left
+  image_circular: true
+  more_info: |
+    <p>Laboratory 42</p>
+    <p>456 Science Avenue</p>
+    <p>Paris, France</p>

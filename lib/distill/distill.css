@@ -1,0 +1,40 @@
+/* Distill Component Styles */
+d-article {
+  display: block;
+  margin-top: 2rem;
+}
+
+d-title h1 {
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 1em;
+  margin-bottom: 0.5em;
+}
+
+d-byline {
+  display: block;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 15px 0;
+  margin: 20px 0;
+}
+
+d-math {
+  display: inline;
+}
+
+d-math[block] {
+  display: block;
+  margin: 1em 0;
+  text-align: center;
+}
+
+d-cite {
+  cursor: pointer;
+  color: var(--global-theme-color);
+}
+
+d-footnote {
+  cursor: pointer;
+  color: var(--global-theme-color);
+}

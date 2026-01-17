@@ -1,0 +1,33 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Force Unix line endings for shell scripts
+*.sh text eol=lf
+*.bash text eol=lf
+
+# Force Windows line endings for batch files
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.eot binary
+*.pdf binary
+*.mp3 binary
+*.mp4 binary
+*.webp binary
+
+# Lock files
+pnpm-lock.yaml linguist-generated=true
+
+# Build output
+.next/** linguist-generated=true
+out/** linguist-generated=true
+tsconfig.tsbuildinfo linguist-generated=true

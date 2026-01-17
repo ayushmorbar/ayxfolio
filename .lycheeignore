@@ -1,0 +1,28 @@
+# Link checking ignore patterns
+# Similar to al-folio's .lycheeignore
+
+# Local development URLs
+http://localhost:*
+http://127.0.0.1:*
+
+# Social media profile URLs (may require login)
+https://twitter.com/*
+https://x.com/*
+https://linkedin.com/*
+https://facebook.com/*
+https://instagram.com/*
+
+# Academic profile URLs (may have rate limits)
+https://scholar.google.com/*
+https://arxiv.org/*
+https://inspirehep.net/*
+
+# Email links
+mailto:*
+
+# Archived/deprecated URLs
+https://al-folio.github.io/*
+
+# Files that may not exist yet
+/pdf/*
+/assets/pdf/*
