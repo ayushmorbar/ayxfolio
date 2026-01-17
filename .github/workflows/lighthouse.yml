@@ -43,7 +43,7 @@ jobs:
           temporaryPublicStorage: true
 
       - name: Save Lighthouse Results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: lighthouse-results
           path: .lighthouseci
